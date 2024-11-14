@@ -1,35 +1,38 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
+import React from 'react';
+import Header from './components/Header';
 import './App.css'
 
-function App() {
-  const [count, setCount] = useState(0)
+export default class App extends React.Component {
+  state = {
+    count1: 0,
+    count2: 1
+  }
 
-  return (
+  countUp1 = () => {
+    this.setState({ count1: this.state.count1 + 1, });
+  }
+
+  countBy2 = () => {
+    this.setState({ count2: (this.state.count2 * 2) });
+  }
+
+  render() {
+    return (
     <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.tsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
-  )
-}
+    <Header subject="React入門" message="state/props & sub-component ..." visible="OK" />
 
-export default App
+    <div id='count1'>
+      <button className='counter-common counter1' onClick={this.countUp1}>
+        <p>【+1】{this.state.count1}</p>
+      </button>
+    </div>
+
+    <div id='count2'>
+      <button className='counter-common counter2' onClick={this.countBy2}>
+        <p>【x2】{this.state.count2}</p>
+      </button>
+    </div>
+    </>
+    );
+  }
+}
