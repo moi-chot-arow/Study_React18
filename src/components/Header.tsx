@@ -1,28 +1,28 @@
-import React from 'react';
-
 interface MyProps {
-  readonly visible: string,
+  readonly visible: boolean,
   readonly subject: string,
   readonly message: string
 }
 
-export default class Header extends React.Component <MyProps> {
-  render() {
-    return (
-      <> {
-        this.props.visible == null || this.props.visible == "" || /* なにもしない */
+const StyleIndent20px = {
+  padding: "0px 20px",
+}
 
-        this.props.visible == "OK" &&
-        <div id="OK">
-          <p><b>Subject: </b><big><u>{this.props.subject}</u></big></p>
-          <p>overview: <small>{this.props.message}</small></p>
-        </div> ||
-
-        <div id="NG">
-          <p>Visible: NG ({this.props.visible})</p>
+const Header = (props: MyProps) => {
+  return (
+    <>
+      <p><big><b>React 18:</b></big> hooks</p>
+      { props.visible == true &&
+        <div id="OK" style={StyleIndent20px}>
+          <p>Subject: {props.subject}</p>
+          <p>overview: <small>{props.message}</small></p>
+        </div>
+        ||
+        <div id="NG" style={StyleIndent20px}>
+          <p>Visible: NG</p>
         </div>
       }
-      </>
-    )
-  }
+    </>
+  )
 }
+export default Header;
